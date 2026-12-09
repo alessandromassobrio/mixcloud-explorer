@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Home from './components/pages/Home';
 import About from './components/pages/About';
@@ -20,12 +20,12 @@ const App = () => {
             <Navbar />
               <div className='container'>
                 <Warning />
-                  <Switch>
-                    <Route exact path='/' component={Home} />
-                    <Route exact path='/about' component={About} />
-                    <Route exact path='/cast/:username/:slug' component={Cast} />
-                    <Route component={NotFound} />
-                  </Switch>
+                  <Routes>
+                    <Route path='/' element={<Home />} />
+                    <Route path='/about' element={<About />} />
+                    <Route path='/cast/:username/:slug' element={<Cast />} />
+                    <Route path='*' element={<NotFound />} />
+                  </Routes>
               </div>
           </div>
         </Router>
