@@ -1,15 +1,16 @@
 import React, { Fragment, useEffect, useContext } from 'react';
 import Spinner from '../layout/Spinner';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import mixcloudContext from '../../context/mixcloud/mixcloudContext';
 
-const Cast = ({ match }) => {
+const Cast = () => {
+    const { username: usernameParam, slug: slugParam } = useParams();
     const apiContext = useContext(mixcloudContext);
 
     const { getCast, loading, cast } = apiContext;
 
     useEffect(() => {
-        getCast(match.params.username, match.params.slug);
+        getCast(usernameParam, slugParam);
         // eslint-disable-next-line
     }, []);
 
